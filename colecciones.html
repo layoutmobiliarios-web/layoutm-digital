@@ -116,7 +116,7 @@
           </div>
           <label><span class="sr-only">Buscar muebles</span><input class="catalog-search" id="catalog-search" type="search" placeholder="Buscar muebles..." autocomplete="off"></label>
         </div>
-        <p class="catalog-count" id="catalog-count" aria-live="polite">1 referencia disponible para revisión</p>
+        <p class="catalog-count" id="catalog-count" aria-live="polite">2 referencias disponibles para revisión</p>
         <div class="catalog-products" id="catalog-products">
           <article class="catalog-product" data-category="dormitorio" data-name="espejo organizador jomo giratorio">
             <div class="catalog-image">
@@ -134,6 +134,20 @@
               <a class="catalog-view" href="producto.html?id=espejo-organizador-360" aria-label="Ver detalle y fotografías del Espejo Organizador 360 grados">Ver producto y fotografías →</a>
             </div>
           </article>
+          <article class="catalog-product" data-category="sala" data-name="centro de tv jomo light television mueble sala dos cajones tres nichos">
+            <div class="catalog-image">
+              <a href="producto.html?id=centro-tv-light" aria-label="Abrir ficha Centro de TV JOMO Light" style="display:block">
+                <figure class="catalog-photo"><img src="assets/jomo/centro-tv-light-ambiente.webp" width="1500" height="1500" alt="Centro de TV JOMO Light en una sala, con tres nichos abiertos y dos cajones de frente madera" loading="lazy" decoding="async"></figure>
+              </a>
+            </div>
+            <div class="catalog-info">
+              <span class="catalog-tag">JOMO · Sala</span>
+              <h2>Centro de TV JOMO Light</h2>
+              <p>Tres nichos para organizar tus equipos y dos cajones para guardar lo que prefieres mantener fuera de vista. Una combinación de tonos claros y frentes de apariencia madera.</p>
+              <div class="catalog-price">Precio de venta por confirmar</div>
+              <a class="catalog-view" href="producto.html?id=centro-tv-light" aria-label="Ver detalle y fotografías del Centro de TV JOMO Light">Ver producto y fotografías</a>
+            </div>
+          </article>
           <aside class="catalog-future" data-category="todos">
             <span class="catalog-tag">Próximamente</span>
             <h2>Más colecciones JOMO</h2>
@@ -149,19 +163,24 @@
     (() => {
       const buttons = Array.from(document.querySelectorAll('[data-filter]'));
       const search = document.getElementById('catalog-search');
-      const product = document.querySelector('.catalog-product');
+      const products = Array.from(document.querySelectorAll('.catalog-product'));
+      const normalize = text => text.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
       const coming = document.querySelector('.catalog-future');
       const count = document.getElementById('catalog-count');
       const empty = document.getElementById('catalog-empty');
       let current = 'todos';
       function render() {
-        const term = search.value.trim().toLocaleLowerCase('es');
-        const matched = (current === 'todos' || current === product.dataset.category) && product.dataset.name.includes(term);
-        product.hidden = !matched; product.style.display = matched ? '' : 'none';
+        const term = normalize(search.value.trim());
+        let visible = 0;
+        products.forEach(product => {
+          const matched = (current === 'todos' || current === product.dataset.category) && normalize(product.dataset.name).includes(term);
+          product.hidden = !matched; product.style.display = matched ? '' : 'none';
+          if (matched) visible++;
+        });
         const showComing = current === 'todos' && !term;
         coming.hidden = !showComing; coming.style.display = showComing ? '' : 'none';
-        empty.hidden = matched || showComing;
-        count.textContent = matched ? '1 referencia disponible para revisión' : '0 productos disponibles en esta selección';
+        empty.hidden = visible > 0 || showComing;
+        count.textContent = visible === 1 ? '1 referencia disponible para revisión' : visible > 1 ? visible + ' referencias disponibles para revisión' : '0 productos disponibles en esta selección';
       }
       buttons.forEach(button => button.addEventListener('click', () => {
         current = button.dataset.filter;
@@ -169,6 +188,7 @@
         render();
       }));
       search.addEventListener('input', render);
+      render();
     })();
   </script>
 </body>

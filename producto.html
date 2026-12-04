@@ -51,7 +51,7 @@
     <h1 id="name">Espejo Organizador 360°</h1>
     <p class="intro" id="description">Espejo de cuerpo entero con repisas de almacenamiento integrado y base giratoria.</p>
     <p class="price" id="price">Precio referencial: S/ 800–950</p>
-    <p class="small">Precio sujeto a evaluación de costos y acabado seleccionado.</p>
+    <p class="small" id="price-note">Precio sujeto a evaluación de costos y acabado seleccionado.</p>
     <fieldset class="colors"><legend>Acabados del producto</legend><div id="swatches" class="swatches" role="group" aria-label="Seleccionar color"></div><p id="color-note" class="small" aria-live="polite">Selecciona un acabado para ver su fotografía.</p></fieldset>
     <div class="specs"><h2>Características</h2><ul id="specs"></ul></div>
     <p class="note">Los renders de acabados son ilustrativos: el color puede variar según pantalla y luz. La muestra física del tablero define la tonalidad final. Precios sujetos a confirmación. Por ahora no se realizan pedidos, pagos ni solicitudes por WhatsApp desde esta página.</p>
@@ -69,10 +69,12 @@
  document.title=data.name+' | Colecciones JOMO';
  $('crumb').textContent=data.name;$('category').textContent='JOMO · '+data.category;$('name').textContent=data.name;
  $('description').textContent=data.description;$('price').textContent=data.price;
+ if(data.priceNote)$('price-note').textContent=data.priceNote;
  for(const line of data.specs){const li=document.createElement('li');li.textContent=line;$('specs').appendChild(li)}
  const img=$('main-photo'),thumbs=$('thumbs');
  function view(index){
    const entry=data.images[index];img.src=entry.src;img.alt=entry.alt;
+   if(Number.isInteger(entry.width)&&Number.isInteger(entry.height)){img.width=entry.width;img.height=entry.height;}
    [...thumbs.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
    $('photo-note').textContent=entry.caption;
  }
