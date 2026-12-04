@@ -76,8 +76,8 @@ window.JOMO_PRODUCTS={
     "name": "Centro de TV JOMO Light",
     "category": "Sala",
     "description": "Tres nichos abiertos para organizar tus equipos y dos cajones para guardar lo que prefieres mantener fuera de vista. Su diseño de líneas sencillas combina una estructura de tono claro con frentes de apariencia madera.",
-    "price": "Precio de venta por confirmar",
-    "priceNote": "Precio de venta pendiente de confirmación.",
+    "price": "Precio de venta: S/ 760",
+    "priceNote": "Precio de venta en soles.",
     "images": [
       {
         "src": "assets/jomo/centro-tv-light-ambiente.webp",
